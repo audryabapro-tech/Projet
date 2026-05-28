@@ -1,0 +1,307 @@
+/* Styles généraux et réinitialisation */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #ffffff;
+    color: #333333;
+    padding-top: 130px; /* Espace pour éviter que l'en-tête fixe ne cache le formulaire */
+}
+
+/* En-tête fixe (Immobile) avec un design dégradé très doux pour faire souffler le blanc */
+.main-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100px;
+    z-index: 1000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 40px;
+    background: linear-gradient(135deg, #ffffff 60%, #f0f6ff 100%);
+    border-bottom: 3px solid #0056b3;
+    box-shadow: 0 2px 10px rgba(0, 86, 179, 0.08);
+}
+
+.header-center {
+    flex-grow: 1;
+    text-align: center;
+}
+
+.header-center h1 {
+    color: #0056b3;
+    font-size: 26px;
+    text-transform: uppercase;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+}
+
+.header-center .subtitle {
+    font-size: 15px;
+    color: #555555;
+    margin-top: 3px;
+    font-weight: 600;
+}
+
+.header-right {
+    flex-shrink: 0;
+}
+
+.school-logo {
+    max-height: 70px;
+    width: auto;
+    display: block;
+}
+
+/* Bouton Hamburger Mobile */
+.hamburger-menu {
+    display: none; /* Masqué par défaut sur PC */
+    position: fixed;
+    top: 35px;
+    left: 20px;
+    z-index: 1100;
+    background: none;
+    border: none;
+    cursor: pointer;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 30px;
+    height: 21px;
+}
+
+.hamburger-menu span {
+    display: block;
+    height: 3px;
+    width: 100%;
+    background-color: #0056b3;
+    border-radius: 3px;
+    transition: all 0.3s ease;
+}
+
+/* Conteneur principal */
+.main-container {
+    display: grid;
+    grid-template-columns: 1fr 280px;
+    gap: 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px 40px 20px;
+    align-items: start;
+}
+
+/* Zone du formulaire (Défilante) */
+.content-area {
+    width: 100%;
+}
+
+.recours-form {
+    background-color: #ffffff;
+    border: 5px solid #0056b3; /* Cadre de 5px */
+    border-radius: 15px;
+    padding: 35px;
+    box-shadow: 0 10px 35px rgba(0, 86, 179, 0.12);
+}
+
+.form-title {
+    color: #0056b3;
+    margin-bottom: 25px;
+    font-size: 21px;
+    border-bottom: 1px solid #e0e0e0;
+    padding-bottom: 10px;
+}
+
+/* Ligne alignée (Nom + Matricule) */
+.form-row {
+    display: flex;
+    gap: 20px;
+}
+
+.flex-2 { flex: 2; }
+.flex-1 { flex: 1; }
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+    font-size: 14px;
+    color: #333333;
+}
+
+.form-group input[type="text"],
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #0056b3;
+    border-radius: 6px;
+    font-size: 14px;
+    color: #333333;
+    background-color: #ffffff;
+}
+
+/* Bordure très petite (fine/dashed) pour l'import de fichier */
+.file-upload-wrapper input[type="file"] {
+    width: 100%;
+    padding: 8px;
+    background-color: #fafafa;
+    border: 1px dashed #0056b3;
+    border-radius: 4px;
+    font-size: 13px;
+}
+
+.form-actions {
+    text-align: right;
+    margin-top: 25px;
+    margin-bottom: 30px;
+}
+
+#btnEnvoyer {
+    background-color: #0056b3;
+    color: #ffffff;
+    border: none;
+    padding: 12px 35px;
+    font-size: 15px;
+    font-weight: bold;
+    border-radius: 6px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 86, 179, 0.2);
+}
+
+/* Bloc Consignes personnalisable */
+.consignes-container {
+    margin-top: 30px;
+    border-top: 2px dashed #e0e0e0;
+    padding-top: 20px;
+}
+
+.consignes-container h3 {
+    color: #0056b3;
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+
+.consignes-body {
+    background-color: #f8fba8; /* Un léger fond rappelant un post-it ou note de consigne */
+    border-left: 4px solid #0056b3;
+    padding: 15px;
+    border-radius: 0 6px 6px 0;
+    font-size: 13.5px;
+    line-height: 1.6;
+    color: #444444;
+}
+
+/* Barre latérale droite épinglée (Immobile/Sticky lors du scroll) */
+.sidebar-right {
+    position: -webkit-sticky;
+    position: sticky;
+    top: 130px; /* S'aligne parfaitement sous le header fixe */
+    background-color: #ffffff;
+    border: 1px solid #e0e0e0;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.sidebar-menu h3 {
+    color: #0056b3;
+    font-size: 15px;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+    border-bottom: 2px solid #0056b3;
+    padding-bottom: 5px;
+}
+
+.sidebar-menu ul { list-style: none; }
+.sidebar-menu li { margin-bottom: 10px; }
+
+.sidebar-menu .menu-item {
+    display: block;
+    padding: 10px 15px;
+    color: #555555;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: 500;
+    font-size: 14px;
+    border-left: 3px solid transparent;
+    transition: all 0.2s ease;
+}
+
+.sidebar-menu .menu-item:hover {
+    background-color: #f0f7ff;
+    color: #0056b3;
+    border-left: 3px solid #0056b3;
+}
+
+.sidebar-menu .menu-item.active {
+    background-color: #0056b3;
+    color: #ffffff;
+}
+
+/* Responsive / Mode Téléphone */
+@media (max-width: 850px) {
+    body {
+        padding-top: 110px;
+    }
+    
+    .hamburger-menu {
+        display: flex; /* Affiche le bouton hamburger */
+    }
+    
+    .header-center {
+        padding-left: 40px; /* Laisse la place pour le bouton hamburger à gauche */
+    }
+    
+    .header-center h1 {
+        font-size: 20px;
+    }
+
+    .main-container {
+        grid-template-columns: 1fr; /* Une seule colonne sur mobile */
+    }
+
+    /* Transformation de la barre latérale en menu tiroir masqué (Drawer menu) */
+    .sidebar-right {
+        position: fixed;
+        top: 0;
+        left: -300px; /* Caché à gauche de l'écran */
+        width: 260px;
+        height: 100%;
+        z-index: 1050;
+        background-color: #ffffff;
+        box-shadow: 5px 0 15px rgba(0, 0, 0, 0.2);
+        transition: left 0.3s ease;
+        padding-top: 100px; /* Descend sous la zone du bouton */
+        border-radius: 0;
+    }
+
+    /* Classe dynamique activée par le JavaScript */
+    .sidebar-right.open {
+        left: 0; /* Apparaît à l'écran */
+    }
+
+    /* Animation du bouton Hamburger quand le menu est ouvert */
+    .hamburger-menu.open span:nth-child(1) {
+        transform: rotate(45deg) translate(5px, 5px);
+    }
+    .hamburger-menu.open span:nth-child(2) {
+        opacity: 0;
+    }
+    .hamburger-menu.open span:nth-child(3) {
+        transform: rotate(-45deg) translate(7px, -7px);
+    }
+    
+    .form-row {
+        flex-direction: column;
+        gap: 0;
+    }
+}

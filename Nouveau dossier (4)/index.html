@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fiche de Recours - Faculté de Droit (v2)</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Bouton de menu Hamburger (Visible uniquement sur mobile/tablette) -->
+    <button class="hamburger-menu" id="hamburgerBtn" aria-label="Ouvrir le menu">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+
+    <!-- En-tête fixe (Immobile) -->
+    <header class="main-header">
+        <div class="header-center">
+            <h1>Fiche de Recours</h1>
+            <p class="subtitle">Faculté de Droit</p>
+        </div>
+        <div class="header-right">
+            <!-- Emplacement pour le logo de l'école (ULPGL GOMA) -->
+            <img src="logo-ulpgl.png" alt="Logo ULPGL" class="school-logo">
+        </div>
+    </header>
+
+    <!-- Conteneur principal avec structure de défilement (Scroll) -->
+    <div class="main-container">
+        
+        <!-- Zone du formulaire (Seule cette partie défile) -->
+        <main class="content-area">
+            <form id="formRecours" class="recours-form">
+                <h2 class="form-title">Formulaire de demande</h2>
+                
+                <!-- Ligne alignée : Nom complet + N° Matricule -->
+                <div class="form-row">
+                    <div class="form-group flex-2">
+                        <label for="nom">Nom Complet :</label>
+                        <input type="text" id="nom" name="nom" placeholder="Entrez votre nom complet" required>
+                    </div>
+                    <div class="form-group flex-1">
+                        <label for="matricule">N° Matricule :</label>
+                        <input type="text" id="matricule" name="matricule" pattern="[0-9]{5}" maxlength="5" placeholder="Ex: 12345" title="Le matricule doit contenir exactement 5 chiffres" required>
+                    </div>
+                </div>
+
+                <!-- Champ : Faculté -->
+                <div class="form-group">
+                    <label for="faculte">Faculté :</label>
+                    <input type="text" id="faculte" name="faculte" value="Droit" required>
+                </div>
+
+                <!-- Champ : Cours -->
+                <div class="form-group">
+                    <label for="cours">Cours concerné :</label>
+                    <input type="text" id="cours" name="cours" placeholder="Ex: Droit Constitutionnel, Introduction au Droit..." required>
+                </div>
+
+                <!-- Champ : Travail manqué -->
+                <div class="form-group">
+                    <label for="travailManque">Option du travail manqué :</label>
+                    <select id="travailManque" name="travailManque" required>
+                        <option value="" disabled selected>-- Choisissez une option --</option>
+                        <option value="TP">TP (Travail Pratique)</option>
+                        <option value="TD">TD (Travail Dirigé)</option>
+                        <option value="Interro">Interro (Interrogation)</option>
+                        <option value="Examen">Examen</option>
+                    </select>
+                </div>
+
+                <!-- Champ : Motif du recours -->
+                <div class="form-group">
+                    <label for="motif">Motif du recours :</label>
+                    <textarea id="motif" name="motif" rows="5" placeholder="Expliquez en détail le motif de votre recours..." required></textarea>
+                </div>
+
+                <!-- Champ : Pièce justificative -->
+                <div class="form-group">
+                    <label for="preuve">Preuve (Importer une photo ou un fichier) :</label>
+                    <div class="file-upload-wrapper">
+                        <input type="file" id="preuve" name="preuve" accept="image/*, .pdf, .doc, .docx" required>
+                    </div>
+                </div>
+
+                <!-- Bouton d'envoi -->
+                <div class="form-actions">
+                    <button type="submit" id="btnEnvoyer">Soumettre le Recours</button>
+                </div>
+
+                <!-- Section Consignes à coder soi-même -->
+                <div class="consignes-container">
+                    <h3>Consignes</h3>
+                    <div class="consignes-body">
+                        <!-- C'est ici que vous pouvez coder vos propres consignes personnalisées -->
+                        <p>1. Assurez-vous d'avoir joint toutes les pièces justificatives avant l'envoi.</p>
+                        <p>2. Tout faux motif entraînera l'annulation immédiate de la requête.</p>
+                        <!-- Fin de votre espace de modification -->
+                    </div>
+                </div>
+            </form>
+        </main>
+
+        <!-- Barre latérale fixe (Épinglée) -->
+        <aside class="sidebar-right" id="sidebarMenu">
+            <div class="sidebar-menu">
+                <h3>Navigation & Options</h3>
+                <ul>
+                    <li><a href="#" class="menu-item active">Recours</a></li>
+                    <li><a href="#" class="menu-item">Vérification de cotes</a></li>
+                    <li><a href="#" class="menu-item">Voir affichage</a></li>
+                    <li><a href="#" class="menu-item">Aide</a></li>
+                </ul>
+            </div>
+        </aside>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
